@@ -601,8 +601,8 @@
       border: 1.5px solid rgba(255,255,255,.26);
     }
 
-    /* ============================================================
-       TABELA FINANCEIRA — CSS EXCLUSIVO E CORRIGIDO
+        /* ============================================================
+       TABELA FINANCEIRA — CSS DEFINITIVO
        ============================================================ */
     .fin-table-wrap {
       width: 100%;
@@ -625,16 +625,16 @@
       border-collapse: separate;
       border-spacing: 0;
       font-family: Inter, system-ui, sans-serif;
-      /* Usa auto para respeitar os tamanhos abaixo e caber no card */
-      table-layout: auto; 
+      table-layout: fixed; /* OBRIGA a tabela a respeitar o container */
+      min-width: 100%;     /* Garante que ocupe todo o espaço, mas não estoure */
     }
 
     /* Cabeçalho */
     .fin-table thead th {
       background: linear-gradient(135deg, #0b2246, #1a3a6b);
       color: #fff;
-      padding: 12px 10px;
-      font-size: 11px;
+      padding: 12px 8px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: .3px;
       text-transform: uppercase;
@@ -646,36 +646,42 @@
       text-align: right;
     }
 
-    /* Primeira Coluna (Especialidade) */
+    /* Coluna Especialidade */
     .fin-table thead th:first-child {
       text-align: left;
       position: sticky;
       left: 0;
       z-index: 6;
-      min-width: 280px; /* Tamanho ideal para o nome */
-      max-width: 320px;
+      width: 30%; /* Ocupa 30% da largura da tabela */
       background: linear-gradient(135deg, #0b2246, #1a3a6b);
       border-right: 2px solid rgba(255,255,255,.15);
-      padding-left: 16px;
+      padding-left: 12px;
+    }
+
+    /* Colunas de Meses */
+    .fin-table thead th:not(:first-child):not(.fin-th-total) {
+      width: 5%; /* Cada mês ocupa 5% da tabela (ex: 10 meses = 50%) */
     }
 
     /* Coluna Total */
     .fin-table thead th.fin-th-total {
       background: linear-gradient(135deg, #052e1b, #064e3b);
       border-left: 2px solid rgba(255,255,255,.15);
-      min-width: 110px;
+      width: 10%; /* Total ocupa 10% */
     }
 
     /* Células */
     .fin-table tbody td {
-      padding: 12px 10px;
+      padding: 12px 8px;
       border-bottom: 1px solid var(--border);
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
       text-align: right;
       font-variant-numeric: tabular-nums;
-      font-size: 12px;
+      font-size: 11px; /* Fonte um pouco menor para caber os valores */
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Célula da Especialidade */
@@ -687,15 +693,13 @@
       z-index: 3;
       font-weight: 700;
       color: var(--primary2);
-      /* Permite quebrar linha se o nome for muito grande, sem estourar */
-      white-space: normal; 
-      min-width: 280px;
-      max-width: 320px;
+      white-space: normal;
+      width: 30%;
       border-right: 2px solid var(--border);
       box-shadow: 2px 0 4px rgba(0,0,0,.04);
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.4;
-      padding-left: 16px;
+      padding-left: 12px;
     }
 
     /* Célula de Total */
@@ -716,7 +720,7 @@
       background: linear-gradient(135deg, #0b2246, #1a3a6b) !important;
       color: #fff !important;
       font-weight: 900 !important;
-      font-size: 13px;
+      font-size: 12px;
       border-top: 2px solid rgba(255,255,255,.2);
       border-bottom: none;
     }
