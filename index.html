@@ -637,21 +637,24 @@
       background: linear-gradient(135deg, #0b2246, #1a3a6b);
       color: #fff;
     }
-    #finTableWrap thead th:first-child,
-    #finTableWrap tbody td:first-child {
-      position: sticky;
-      left: 0;
-      z-index: 3;
-      background: #fff;
-      box-shadow: 2px 0 0 var(--border);
-      min-width: 180px;
-      max-width: 260px;
-      white-space: normal;
-    }
-    #finTableWrap thead th:first-child {
-      background: linear-gradient(135deg, #0b2246, #1a3a6b);
-      z-index: 4;
-    }
+/* Primeira coluna fixa — CORRIGIDA */
+#finTableWrap thead th:first-child,
+#finTableWrap tbody td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #ffffff !important;
+  box-shadow: 2px 0 0 var(--border), 4px 0 6px -4px rgba(0,0,0,.15);
+  min-width: 180px;
+  max-width: 260px;
+  white-space: normal;
+}
+
+#finTableWrap thead th:first-child {
+  background: linear-gradient(135deg, #0b2246, #1a3a6b) !important;
+  color: #fff;
+  z-index: 4;
+}
     #tab-financeiro .chartCard {
       min-width: 0;
       max-width: 100%;
