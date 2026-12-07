@@ -1637,7 +1637,7 @@
         const monthHeaders=headers.filter(h=>{ const s=normStr(h).toLowerCase(); return /^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)/.test(s); });
         finMonths=monthHeaders.map(h=>parseFinMonthHeader(h)).filter(Boolean);
         finData=parsed.data.filter(r=>{ const esp=normStr(r["ESPECIALIDADE"]||r[headers[0]]||"").toUpperCase(); return esp && esp!=="TOTAL" && !esp.startsWith("TOTAL"); }).map(r=>{ const esp=normStr(r["ESPECIALIDADE"]||r[headers[0]]||""); const monthValues={}; finMonths.forEach(m=>{ monthValues[m.key]=parseFinValue(r[m.header]); }); const total=finMonths.reduce((acc,m)=>acc+(monthValues[m.key]||0),0); return {esp,monthValues,total}; }).filter(r=>r.esp);
-        buildFinKPIs(); buildFinCharts();
+        buildFinKPIs(); buildFinCharts(); renderFinTable();
         const now=new Date(); el("finLastUpdate").textContent=`Atualizado: ${now.toLocaleDateString("pt-BR")} às ${now.toLocaleTimeString("pt-BR")}`;
         if(showMsg) toast(`Financeiro carregado: ${finData.length} especialidades, ${finMonths.length} competências.`,"success");
       }catch(err){ console.error("Financeiro erro:",err); el("finLastUpdate").textContent="Erro ao carregar dados financeiros."; toast("Falha ao carregar dados financeiros. Verifique as permissões.","error"); }
